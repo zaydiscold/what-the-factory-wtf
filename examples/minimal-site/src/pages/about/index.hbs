@@ -1,0 +1,32 @@
+---
+{
+  "title": "about - minimal example",
+  "description": "demonstrates BlogPosting and FAQPage json-ld auto-emission",
+  "path": "about",
+  "ogType": "article",
+  "datePublished": "2026-05-04",
+  "headline": "about this example",
+  "faq": [
+    { "q": "what is wtf?", "a": "a tiny static site generator built around handlebars templates and json front-matter." },
+    { "q": "is it production-ready?", "a": "it powers zayd.wtf in production. fork before relying on it for anything serious." }
+  ]
+}
+---
+<!DOCTYPE html>
+<html lang="en">
+{{> head}}
+<body>
+  {{> nav}}
+  <main>
+    <h1>about this example</h1>
+    <p>this page demonstrates the partials' built-in json-ld emission. because front-matter sets <code>datePublished</code>, the head partial auto-includes a <code>BlogPosting</code> json-ld block. because front-matter sets <code>faq</code>, it also auto-includes a <code>FAQPage</code> block.</p>
+    <p>view source to see the rendered structured data. validate at <a href="https://search.google.com/test/rich-results">google's rich results test</a>.</p>
+
+    <h2>frequently asked questions</h2>
+    <p><strong>what is wtf?</strong></p>
+    <p>a tiny static site generator built around handlebars templates and json front-matter.</p>
+    <p><strong>is it production-ready?</strong></p>
+    <p>it powers zayd.wtf in production. fork before relying on it for anything serious.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{_site.url}}/{{trailingSlash path}}">
+  <link rel="stylesheet" href="{{asset "/assets/css/styles.css"}}">
+
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:type" content="{{ogType}}">
+  <meta property="og:url" content="{{_site.url}}/{{trailingSlash path}}">
+
+  {{!-- BlogPosting json-ld auto-emits when datePublished is set --}}
+  {{#if datePublished}}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{#if headline}}{{json headline}}{{else}}{{json title}}{{/if}},
+    "datePublished": {{json datePublished}},
+    "dateModified": {{#if dateModified}}{{json dateModified}}{{else}}{{json datePublished}}{{/if}},
+    "mainEntityOfPage": "{{_site.url}}/{{trailingSlash path}}"
+  }
+  </script>
+  {{/if}}
+
+  {{!-- FAQPage json-ld auto-emits when faq array is set --}}
+  {{#if faq}}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{{#each faq}}
+      {
+        "@type": "Question",
+        "name": {{json q}},
+        "acceptedAnswer": { "@type": "Answer", "text": {{json a}} }
+      }{{#unless @last}},{{/unless}}{{/each}}
+    ]
+  }
+  </script>
+  {{/if}}
+</head>

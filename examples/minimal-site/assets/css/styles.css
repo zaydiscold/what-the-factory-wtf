@@ -1,0 +1,31 @@
+/* minimal stylesheet — just enough to verify cache-bust query strings work */
+:root {
+  --paper: #F1E9D2;
+  --ink: #333333;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  font: 18px/1.5 -apple-system, system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 40px 24px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+nav {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 32px;
+}
+nav a {
+  margin-right: 16px;
+  color: var(--ink);
+}
+h1, h2 { margin: 24px 0 12px; }
+p { margin-bottom: 16px; }
+a { color: var(--ink); text-decoration: underline; }
+code {
+  background: rgba(0,0,0,0.06);
+  padding: 1px 4px;
+  border-radius: 2px;
+}

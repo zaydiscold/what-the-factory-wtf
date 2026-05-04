@@ -1,0 +1,45 @@
+{
+  "name": "what-the-factory-wtf",
+  "version": "0.1.0",
+  "description": "what the factory (wtf). i built this for zayd.wtf. it's not the best solution but fuck it, here it is. tiny static site generator: handlebars + json front-matter + sha-256 asset cache busting + optional service-worker integration.",
+  "type": "module",
+  "main": "build.mjs",
+  "bin": {
+    "wtf-build": "./build.mjs",
+    "wtf-verify": "./verify.mjs"
+  },
+  "scripts": {
+    "build:example": "FACTORY_PROJECT_ROOT=examples/minimal-site node build.mjs && FACTORY_PROJECT_ROOT=examples/minimal-site node verify.mjs",
+    "preview:example": "cd examples/minimal-site && python3 -m http.server 8889"
+  },
+  "keywords": [
+    "static-site-generator",
+    "ssg",
+    "handlebars",
+    "static",
+    "personal-site",
+    "blog",
+    "minimal"
+  ],
+  "author": "zayd khan <https://zayd.wtf>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zaydiscold/what-the-factory-wtf.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "glob": "^11.0.1",
+    "handlebars": "^4.7.8"
+  },
+  "files": [
+    "build.mjs",
+    "verify.mjs",
+    "docs/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ]
+}
