@@ -1,12 +1,11 @@
 # what the factory (wtf)
 
-i, zayd, built this thing for my website [zayd.wtf](https://zayd.wtf).
+i built this thing for my website [zayd.wtf](https://zayd.wtf).
 it's a tiny static site generator. handlebars templates, strict-json
-front-matter, sha-256 asset cache busting, optional service-worker
-integration. ~250 lines of node.
+front-matter, cache busting, service-worker
+integration. 
 
-it's not the best solution. but fuck it, here it is. we made a custom
-solution for something — figured i'd put it out there.
+it's not the best solution.
 
 ## heads up
 
